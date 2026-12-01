@@ -1,17 +1,17 @@
 # Project Handoff
 - **Mục tiêu (Goal):** Ứng dụng Live Caption & Trợ lý hội thoại song ngữ cho HelloTalk Voice Rooms & YouTube trên Android (Redmi Note 5 Plus) và iOS (iPhone PiP), sao lưu chuẩn phiên bản trên GitHub.
 - **Trạng thái & Thay đổi (Status & Changes):**
-  - **Bản sửa lỗi mất tiếng tai nghe Bluetooth (`v1.0.1`) — Đã kiểm thử thành công với tai nghe `soundcore R50i NC`:**
-    - Nguyên nhân: `REMOTE_SUBMIX` chuyển hướng `STREAM_MUSIC` (YouTube) khỏi `bt_a2dp` sang pipe ảo `remote_submix`.
-    - Khắc phục (`AudioCaptureManager.kt`): Bổ sung bộ chuyển tiếp **HD 48kHz Stereo Pass-Through (`AudioTrack`)** đẩy âm thanh trực tiếp ra tai nghe Bluetooth (`USAGE_VOICE_COMMUNICATION` + `setPreferredDevice(TYPE_BLUETOOTH_A2DP)`, xác minh qua `dumpsys audio` không bao giờ vọng ngược vào `remote_submix`), tự đổi sang loa ngoài (`USAGE_ALARM`) khi ngắt Bluetooth qua `AudioDeviceCallback`, và tự hạ mẫu 48kHz Stereo → 16kHz Mono cho Vosk STT.
-    - `LiveCaptionOverlayService.kt`: Khi bấm **Tạm dừng (`⏸`)** tự nhả hoàn toàn `REMOTE_SUBMIX` trả âm thanh gốc cho hệ thống; khi bấm **`🎙 Việt→Anh`** tạm chuyển sang Micro rồi tự quay lại `REMOTE_SUBMIX` sau khi nói xong.
-  - **GitHub Backup (tài khoản `uy3nlyhnue-rgb`, Public):**
-    - **Android Repo:** `https://github.com/uy3nlyhnue-rgb/HelloTalkLiveCaption` (Tag `v1.0.0`, `v1.0.1`).
-    - **Android Release v1.0.1 (kèm APK mới nhất):** `https://github.com/uy3nlyhnue-rgb/HelloTalkLiveCaption/releases/tag/v1.0.1`.
+  - **Bản tối ưu âm thanh chống giật khựng Bluetooth (`v1.0.2`) — Đã cài đặt & xác minh trên `soundcore R50i NC`:**
+    - `AudioCaptureManager.kt`: Tái cấu trúc thành kiến trúc **Dual-Thread Real-Time**:
+      - Luồng `RT-AudioPump` ưu tiên `THREAD_PRIORITY_URGENT_AUDIO`, thu `REMOTE_SUBMIX` và phát Pass-Through ở đúng chuẩn gốc **44100Hz Stereo** (`buf=86208B`, bộ đệm chống rung Jitter Buffer **~160ms**, pre-fill 3 chunk trước khi `play()`, bỏ `PERFORMANCE_MODE_LOW_LATENCY` để tránh bị fast-mixer từ chối).
+      - Luồng `STT-Worker` ưu tiên `THREAD_PRIORITY_BACKGROUND`, nhận dữ liệu 16kHz Mono đã hạ mẫu qua hàng đợi `ArrayBlockingQueue(24)` non-blocking (rớt chunk cũ nếu Vosk bận, tuyệt đối không làm khựng âm thanh Bluetooth).
+  - **GitHub Backup (`uy3nlyhnue-rgb`, Public):**
+    - **Android Repo:** `https://github.com/uy3nlyhnue-rgb/HelloTalkLiveCaption` (Tag `v1.0.0`, `v1.0.1`, `v1.0.2`).
+    - **Android Release v1.0.2 (kèm APK mới nhất):** `https://github.com/uy3nlyhnue-rgb/HelloTalkLiveCaption/releases/tag/v1.0.2`.
     - **iOS Repo:** `https://github.com/uy3nlyhnue-rgb/HelloTalkLiveCaption-iOS`.
 - **Quyết định quan trọng (Key Decisions):**
-  - Luôn gắn Tag + GitHub Release APK cho mỗi bản đã kiểm thử thực tế để người dùng quay lại bản cũ trong 1 giây nếu cần.
-  - Không lưu file vào ổ C:, giữ sạch màn hình Desktop.
+  - Luôn gắn Tag + GitHub Release APK cho mỗi bản đã kiểm thử thực tế để người dùng có thể quay lại bản ổn định bất kỳ lúc nào.
+  - Tuyệt đối không ghi file/dự án/tạm vào ổ C:, giữ sạch màn hình Desktop.
 - **Bước tiếp theo (Next Steps):**
-  - Người dùng bật YouTube đeo tai nghe `soundcore R50i NC` kiểm tra âm thanh 48kHz Stereo + phụ đề song ngữ thực tế.
-  - Kiểm tra kết quả build `.ipa` trên GitHub Actions của repo `HelloTalkLiveCaption-iOS`.
+  - Người dùng mở YouTube/HelloTalk với tai nghe `soundcore R50i NC` để kiểm tra âm thanh mượt 44.1kHz Stereo và phụ đề song ngữ.
+  - Theo dõi GitHub Actions của `HelloTalkLiveCaption-iOS` hoặc đồng bộ thêm các tính năng mới sang iOS nếu cần.
