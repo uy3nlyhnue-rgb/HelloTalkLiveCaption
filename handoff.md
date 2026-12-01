@@ -1,17 +1,17 @@
 # Project Handoff
-- **Mục tiêu (Goal):** Ứng dụng Live Caption & Trợ lý hội thoại song ngữ chuẩn flagship cho HelloTalk Voice Rooms trên Android (Redmi Note 5 Plus) và iOS (iPhone PiP).
+- **Mục tiêu (Goal):** Ứng dụng Live Caption & Trợ lý hội thoại song ngữ cho HelloTalk Voice Rooms & YouTube trên Android (Redmi Note 5 Plus) và iOS (iPhone PiP), sao lưu chuẩn phiên bản trên GitHub.
 - **Trạng thái & Thay đổi (Status & Changes):**
-  - **Bản Android (`E:\Projects\HelloTalkLiveCaption`) — Đã build, cài đặt & chạy ổn định trên Redmi Note 5 Plus:**
-    - **Gợi ý câu trả lời nhanh (Quick Reply Prompts)** (`util/QuickReplyGenerator.kt`, `item_quick_reply_chip.xml`): Bộ nhận diện 18+ tình huống giao tiếp HelloTalk Offline 0ms (kèm phiên âm đọc bồi dễ đọc + nghĩa Việt) + tùy chọn nhập Gemini API Key miễn phí trong `MainActivity` để nâng cấp gợi ý AI sâu. Nút `💡` bật/tắt nhanh, chạm thẻ gợi ý mở bảng đọc to rõ kèm nút loa `🔊`.
-    - **Dịch ngược Việt – Anh siêu tốc (Push-to-Speak)** (`stt/VietnamesePttManager.kt`, `TranslationManager.translateViToEn`): Dùng Vosk tiếng Việt (`vosk-model-small-vn-0.4`, 32MB, đã chép sẵn lên `/sdcard/Android/data/com.hellotalk.livecaption/files/model_vn/` và tự động tải nếu cài trên máy Android khác) -> chạy 100% không cần Google Speech Services, không độ trễ chuyển mic. Nút `🎙 Việt→Anh` hỗ trợ cả **Bấm giữ (Hold-to-Speak)** lẫn **Chạm nhanh rảnh tay (Tap-to-Speak tự chốt sau 1.1s im lặng)**.
-    - **Lịch sử hội thoại cuộn ngược (Scrollable Transcript):** Lưu cuộn mượt 20 lượt song ngữ Anh–Việt độc lập, vuốt ngược xem lại không gián đoạn luồng dịch live, kèm nút chạm quay về câu mới nhất.
-    - **Smart VAD phân biệt lượt nói (`audio/SmartVadDetector.kt`):** Tự đo năng lượng âm thanh thích ứng, khi phát hiện khoảng lặng >1.4s tự động tách đoạn rộng hơn và đổi màu thanh viền dọc bên trái xen kẽ (Xanh ngọc `#4DD0E1` / Vàng hổ phách `#FFD54F`).
-    - **Ngắt câu thông minh + Co giãn tự do + Cỡ chữ lớn:** `SmartSentenceSegmenter` (ngắt nghỉ 0.85s + tách từ nối >=12 từ + tự đặt dấu `?`), kéo góc `◢` co giãn tự do Rộng/Cao nhớ kích thước, thanh trượt `Aa` chỉnh cỡ chữ `14sp–32sp` (mặc định `19sp/17sp`).
-    - **Vị trí APK:** `E:\Projects\HelloTalkLiveCaption\app\build\outputs\apk\debug\app-debug.apk` & `/sdcard/Download/HelloTalkLiveCaption.apk`.
-  - **Bản iOS (`E:\Projects\HelloTalkLiveCaptionIOS`):** Dự án Swift PiP + GitHub Actions CI sẵn sàng.
+  - **Bản sửa lỗi mất tiếng tai nghe Bluetooth (`v1.0.1`) — Đã kiểm thử thành công với tai nghe `soundcore R50i NC`:**
+    - Nguyên nhân: `REMOTE_SUBMIX` chuyển hướng `STREAM_MUSIC` (YouTube) khỏi `bt_a2dp` sang pipe ảo `remote_submix`.
+    - Khắc phục (`AudioCaptureManager.kt`): Bổ sung bộ chuyển tiếp **HD 48kHz Stereo Pass-Through (`AudioTrack`)** đẩy âm thanh trực tiếp ra tai nghe Bluetooth (`USAGE_VOICE_COMMUNICATION` + `setPreferredDevice(TYPE_BLUETOOTH_A2DP)`, xác minh qua `dumpsys audio` không bao giờ vọng ngược vào `remote_submix`), tự đổi sang loa ngoài (`USAGE_ALARM`) khi ngắt Bluetooth qua `AudioDeviceCallback`, và tự hạ mẫu 48kHz Stereo → 16kHz Mono cho Vosk STT.
+    - `LiveCaptionOverlayService.kt`: Khi bấm **Tạm dừng (`⏸`)** tự nhả hoàn toàn `REMOTE_SUBMIX` trả âm thanh gốc cho hệ thống; khi bấm **`🎙 Việt→Anh`** tạm chuyển sang Micro rồi tự quay lại `REMOTE_SUBMIX` sau khi nói xong.
+  - **GitHub Backup (tài khoản `uy3nlyhnue-rgb`, Public):**
+    - **Android Repo:** `https://github.com/uy3nlyhnue-rgb/HelloTalkLiveCaption` (Tag `v1.0.0`, `v1.0.1`).
+    - **Android Release v1.0.1 (kèm APK mới nhất):** `https://github.com/uy3nlyhnue-rgb/HelloTalkLiveCaption/releases/tag/v1.0.1`.
+    - **iOS Repo:** `https://github.com/uy3nlyhnue-rgb/HelloTalkLiveCaption-iOS`.
 - **Quyết định quan trọng (Key Decisions):**
-  - Điện thoại Redmi Note 5 Plus không cài Google `RecognitionService` -> sử dụng Vosk tiếng Việt chạy trực tiếp trên luồng PCM 16kHz hiện có để Push-to-Speak hoạt động ổn định 100% và 0ms trễ chuyển mic.
-  - Tuyệt đối không ghi file vào ổ C:, giữ sạch màn hình Desktop.
+  - Luôn gắn Tag + GitHub Release APK cho mỗi bản đã kiểm thử thực tế để người dùng quay lại bản cũ trong 1 giây nếu cần.
+  - Không lưu file vào ổ C:, giữ sạch màn hình Desktop.
 - **Bước tiếp theo (Next Steps):**
-  - Người dùng trải nghiệm trực tiếp 4 tính năng mới trong HelloTalk Voice Room.
-  - Nếu cần, đồng bộ các tính năng nâng cấp sang bản iOS (`E:\Projects\HelloTalkLiveCaptionIOS`).
+  - Người dùng bật YouTube đeo tai nghe `soundcore R50i NC` kiểm tra âm thanh 48kHz Stereo + phụ đề song ngữ thực tế.
+  - Kiểm tra kết quả build `.ipa` trên GitHub Actions của repo `HelloTalkLiveCaption-iOS`.

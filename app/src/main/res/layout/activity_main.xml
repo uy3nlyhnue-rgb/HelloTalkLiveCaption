@@ -113,7 +113,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:checked="true"
-                            android:text="Bluetooth / Âm thanh hệ thống (Root Remote Submix)"
+                            android:text="Âm thanh hệ thống + Tai nghe Bluetooth (HD 48kHz Pass-Through)"
                             android:textColor="@color/text_english"
                             android:textSize="12sp" />
 

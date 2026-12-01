@@ -136,6 +136,7 @@ class LiveCaptionOverlayService : LifecycleService() {
     private var pttDownTimeMs = 0L
     private var pttConsumedByStop = false
     private var currentPttSpeakText = ""
+    private var pttPreviousAudioMode: AudioSourceMode? = null
 
     // Views
     private var cardContainer: View? = null
@@ -557,8 +558,15 @@ class LiveCaptionOverlayService : LifecycleService() {
             onReady = {
                 vadDetector.resetPtt()
                 vietnamesePttManager.beginCapture()
+                // If currently in REMOTE_SUBMIX (internal audio), temporarily switch to MIC so user's voice is captured!
+                val currentMode = audioCaptureManager?.getSourceMode()
+                if (currentMode == AudioSourceMode.REMOTE_SUBMIX) {
+                    pttPreviousAudioMode = AudioSourceMode.REMOTE_SUBMIX
+                    audioCaptureManager?.setSourceMode(AudioSourceMode.MIC_FALLBACK)
+                } else {
+                    pttPreviousAudioMode = null
+                }
                 isPttActive = true
-                // Ensure audio capture is running if user had paused English listening
                 if (audioCaptureManager?.isRunning == false) {
                     audioCaptureManager?.start()
                 }
@@ -586,6 +594,16 @@ class LiveCaptionOverlayService : LifecycleService() {
         resetPttButtonUI()
 
         val vietnameseSpoken = vietnamesePttManager.finishCapture()
+
+        // Restore REMOTE_SUBMIX (or paused state) immediately after user finishes speaking Vietnamese
+        pttPreviousAudioMode?.let { prevMode ->
+            audioCaptureManager?.setSourceMode(prevMode)
+            pttPreviousAudioMode = null
+        }
+        if (isPaused) {
+            audioCaptureManager?.stop()
+        }
+
         if (discard) return
 
         if (vietnameseSpoken.isBlank()) {
@@ -1030,14 +1048,21 @@ class LiveCaptionOverlayService : LifecycleService() {
         isPaused = !isPaused
         if (isPaused) {
             voskSttManager?.pause()
+            // Release REMOTE_SUBMIX completely so YouTube / Bluetooth returns 100% to native system audio!
+            if (!isPttActive) {
+                audioCaptureManager?.stop()
+            }
             btnPauseResume?.text = "▶"
             btnPauseResume?.setTextColor(ContextCompat.getColor(this, R.color.status_green))
-            Toast.makeText(this, "Đã tạm dừng nghe", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Đã tạm dừng (trả âm thanh gốc cho hệ thống)", Toast.LENGTH_SHORT).show()
         } else {
             voskSttManager?.resume()
+            if (voskSttManager?.isModelLoaded() == true) {
+                audioCaptureManager?.start()
+            }
             btnPauseResume?.text = "⏸"
             btnPauseResume?.setTextColor(Color.WHITE)
-            Toast.makeText(this, "Tiếp tục lắng nghe...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Tiếp tục lắng nghe & chuyển tiếp Bluetooth...", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -1111,7 +1136,8 @@ class LiveCaptionOverlayService : LifecycleService() {
         )
 
         audioCaptureManager = AudioCaptureManager(
-            sourceMode = AudioSourceMode.MIC_FALLBACK,
+            context = this,
+            sourceMode = AudioSourceMode.REMOTE_SUBMIX,
             onAudioChunk = { buffer, readSize ->
                 val vad = vadDetector.processChunk(buffer, readSize, isPttMode = isPttActive)
 
