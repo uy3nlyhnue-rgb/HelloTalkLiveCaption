@@ -1,0 +1,17 @@
+# Project Handoff
+- **Mục tiêu (Goal):** Ứng dụng Live Caption & Trợ lý hội thoại song ngữ chuẩn flagship cho HelloTalk Voice Rooms trên Android (Redmi Note 5 Plus) và iOS (iPhone PiP).
+- **Trạng thái & Thay đổi (Status & Changes):**
+  - **Bản Android (`E:\Projects\HelloTalkLiveCaption`) — Đã build, cài đặt & chạy ổn định trên Redmi Note 5 Plus:**
+    - **Gợi ý câu trả lời nhanh (Quick Reply Prompts)** (`util/QuickReplyGenerator.kt`, `item_quick_reply_chip.xml`): Bộ nhận diện 18+ tình huống giao tiếp HelloTalk Offline 0ms (kèm phiên âm đọc bồi dễ đọc + nghĩa Việt) + tùy chọn nhập Gemini API Key miễn phí trong `MainActivity` để nâng cấp gợi ý AI sâu. Nút `💡` bật/tắt nhanh, chạm thẻ gợi ý mở bảng đọc to rõ kèm nút loa `🔊`.
+    - **Dịch ngược Việt – Anh siêu tốc (Push-to-Speak)** (`stt/VietnamesePttManager.kt`, `TranslationManager.translateViToEn`): Dùng Vosk tiếng Việt (`vosk-model-small-vn-0.4`, 32MB, đã chép sẵn lên `/sdcard/Android/data/com.hellotalk.livecaption/files/model_vn/` và tự động tải nếu cài trên máy Android khác) -> chạy 100% không cần Google Speech Services, không độ trễ chuyển mic. Nút `🎙 Việt→Anh` hỗ trợ cả **Bấm giữ (Hold-to-Speak)** lẫn **Chạm nhanh rảnh tay (Tap-to-Speak tự chốt sau 1.1s im lặng)**.
+    - **Lịch sử hội thoại cuộn ngược (Scrollable Transcript):** Lưu cuộn mượt 20 lượt song ngữ Anh–Việt độc lập, vuốt ngược xem lại không gián đoạn luồng dịch live, kèm nút chạm quay về câu mới nhất.
+    - **Smart VAD phân biệt lượt nói (`audio/SmartVadDetector.kt`):** Tự đo năng lượng âm thanh thích ứng, khi phát hiện khoảng lặng >1.4s tự động tách đoạn rộng hơn và đổi màu thanh viền dọc bên trái xen kẽ (Xanh ngọc `#4DD0E1` / Vàng hổ phách `#FFD54F`).
+    - **Ngắt câu thông minh + Co giãn tự do + Cỡ chữ lớn:** `SmartSentenceSegmenter` (ngắt nghỉ 0.85s + tách từ nối >=12 từ + tự đặt dấu `?`), kéo góc `◢` co giãn tự do Rộng/Cao nhớ kích thước, thanh trượt `Aa` chỉnh cỡ chữ `14sp–32sp` (mặc định `19sp/17sp`).
+    - **Vị trí APK:** `E:\Projects\HelloTalkLiveCaption\app\build\outputs\apk\debug\app-debug.apk` & `/sdcard/Download/HelloTalkLiveCaption.apk`.
+  - **Bản iOS (`E:\Projects\HelloTalkLiveCaptionIOS`):** Dự án Swift PiP + GitHub Actions CI sẵn sàng.
+- **Quyết định quan trọng (Key Decisions):**
+  - Điện thoại Redmi Note 5 Plus không cài Google `RecognitionService` -> sử dụng Vosk tiếng Việt chạy trực tiếp trên luồng PCM 16kHz hiện có để Push-to-Speak hoạt động ổn định 100% và 0ms trễ chuyển mic.
+  - Tuyệt đối không ghi file vào ổ C:, giữ sạch màn hình Desktop.
+- **Bước tiếp theo (Next Steps):**
+  - Người dùng trải nghiệm trực tiếp 4 tính năng mới trong HelloTalk Voice Room.
+  - Nếu cần, đồng bộ các tính năng nâng cấp sang bản iOS (`E:\Projects\HelloTalkLiveCaptionIOS`).

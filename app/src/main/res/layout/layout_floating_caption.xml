@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cardContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_overlay_card"
+    android:elevation="8dp"
+    android:orientation="vertical"
+    android:paddingStart="10dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="10dp"
+    android:paddingBottom="5dp">
+
+    <!-- Top Drag Handle & Action Controls -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/tvDragHandle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="⋮⋮ Caption"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <!-- 1. Quick Reply Prompts Toggle -->
+        <TextView
+            android:id="@+id/btnQuickReply"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:text="💡"
+            android:textColor="@color/status_amber"
+            android:textSize="11sp" />
+
+        <!-- 2. Lock Position & Size -->
+        <TextView
+            android:id="@+id/btnLock"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_marginStart="2dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:text="🔓"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp" />
+
+        <!-- 3. Theme / Opacity -->
+        <TextView
+            android:id="@+id/btnTheme"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_marginStart="2dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:text="🎨"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp" />
+
+        <!-- 4. Quick Full-Width Toggle -->
+        <TextView
+            android:id="@+id/btnToggleWidth"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_marginStart="2dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:text="↔"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- 5. Vietnamese Translation Toggle (VI ON / OFF) -->
+        <TextView
+            android:id="@+id/btnToggleTranslate"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_marginStart="2dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:text="VI"
+            android:textColor="@color/status_green"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <!-- 6. Font Size Slider Panel Toggle -->
+        <TextView
+            android:id="@+id/btnFontSize"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_marginStart="2dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:text="Aa"
+            android:textColor="#FFFFFF"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <!-- 7. Pause / Resume -->
+        <TextView
+            android:id="@+id/btnPauseResume"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_marginStart="2dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:text="⏸"
+            android:textColor="#FFFFFF"
+            android:textSize="10sp" />
+
+        <!-- 8. Clear Buffer -->
+        <TextView
+            android:id="@+id/btnClear"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_marginStart="2dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:text="🗑"
+            android:textColor="#FFFFFF"
+            android:textSize="10sp" />
+
+        <!-- 9. Collapse to Bubble -->
+        <TextView
+            android:id="@+id/btnCollapse"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_marginStart="2dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:text="—"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginBottom="4dp"
+        android:background="#22FFFFFF" />
+
+    <!-- Inline Font Size Slider Panel (14sp - 32sp) -->
+    <LinearLayout
+        android:id="@+id/fontSizePanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:background="#DD1E1E1E"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/btnFontMinus"
+            android:layout_width="30dp"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:text="A-"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <SeekBar
+            android:id="@+id/seekFontSize"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="6dp"
+            android:layout_weight="1"
+            android:max="18"
+            android:progress="5" />
+
+        <TextView
+            android:id="@+id/tvFontSizeLabel"
+            android:layout_width="38dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="19sp"
+            android:textColor="@color/status_amber"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnFontPlus"
+            android:layout_width="30dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:text="A+"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnCloseFontPanel"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:text="✓"
+            android:textColor="@color/status_green"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Word Translation Tooltip Bubble -->
+    <LinearLayout
+        android:id="@+id/tooltipContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:background="#EE212121"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvSelectedWord"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="word"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnSpeakWord"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:text="🔊"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="6dp"
+            android:text="➔"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tvTranslatedWord"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="đang dịch..."
+            android:textColor="@color/text_vietnamese"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/btnSaveWord"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_control_btn"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:text="★ Lưu"
+            android:textColor="@color/status_amber"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/btnCloseTooltip"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="4dp"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Push-to-Speak (VI -> EN) & Quick Reply Read-Aloud Card -->
+    <LinearLayout
+        android:id="@+id/pttCardContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:background="#EE162A33"
+        android:orientation="vertical"
+        android:padding="8dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvPttStatusBadge"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="💬 Đọc câu này vào mic:"
+                android:textColor="@color/status_amber"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnSpeakPtt"
+                android:layout_width="28dp"
+                android:layout_height="26dp"
+                android:background="@drawable/bg_control_btn"
+                android:gravity="center"
+                android:text="🔊"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/btnClosePttCard"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_marginStart="4dp"
+                android:gravity="center"
+                android:text="✕"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvPttEnglish"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:lineSpacingExtra="3dp"
+            android:text="I'm doing great, thanks! And you?"
+            android:textColor="#A5D6A7"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvPttSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Mình rất ổn, cảm ơn!"
+            android:textColor="#CFD8DC"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Scrollable Bilingual Transcript (Smart VAD Turn Accents, 20 recent turns) -->
+    <ScrollView
+        android:id="@+id/scrollCaptions"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fadingEdgeLength="16dp"
+        android:fillViewport="false"
+        android:requiresFadingEdge="vertical"
+        android:scrollbars="vertical">
+
+        <LinearLayout
+            android:id="@+id/captionScrollContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="4dp">
+
+            <!-- Completed Bilingual Sentence Pairs (up to 20 turns) -->
+            <LinearLayout
+                android:id="@+id/llHistoryBlocks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- Active Live Streaming Block -->
+            <LinearLayout
+                android:id="@+id/llActiveBlock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+
+                <View
+                    android:id="@+id/viewActiveAccent"
+                    android:layout_width="3dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="8dp"
+                    android:background="@color/status_amber" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvEnglishCaption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:bufferType="spannable"
+                        android:lineSpacingExtra="4dp"
+                        android:text="Đang lắng nghe Voice Room..."
+                        android:textColor="@color/text_english"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvVietnameseCaption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Bản dịch tiếng Việt sẽ hiện ở đây"
+                        android:textColor="@color/text_vietnamese"
+                        android:textSize="17sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Quick Reply Prompts Tray (Toggleable with 💡 button) -->
+    <HorizontalScrollView
+        android:id="@+id/quickReplyScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:scrollbars="none"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/llQuickReplies"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <!-- Bottom Action Bar: Push-to-Speak VI->EN Mic + Scroll Hint + Corner Resize Handle -->
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Push-to-Speak Vietnamese -> English Button (Hold OR Tap) -->
+        <TextView
+            android:id="@+id/btnPttMic"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_control_btn"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:text="🎙 Việt→Anh"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvBottomHint"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="6dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:gravity="center_horizontal"
+            android:maxLines="1"
+            android:text="Chạm từ dịch • Kéo góc ◢"
+            android:textColor="#88FFFFFF"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/tvResizeHandle"
+            android:layout_width="36dp"
+            android:layout_height="28dp"
+            android:gravity="bottom|end"
+            android:paddingEnd="2dp"
+            android:paddingBottom="1dp"
+            android:text="◢"
+            android:textColor="#BB4DD0E1"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+</LinearLayout>

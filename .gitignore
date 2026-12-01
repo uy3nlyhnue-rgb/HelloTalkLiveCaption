@@ -1,0 +1,47 @@
+# Build & Gradle outputs
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Local config & IDE
+local.properties
+.idea/
+*.iml
+.DS_Store
+dump.xml
+
+# Heavy speech model assets (keep locally on E:, download via download_model.py on new PC)
+app/src/main/assets/vosk-model-small-en-us-0.15/
+
+# Secrets & environment
+.env
+*.keystore
+*.jks
+
+# General ignore rules
+node_modules/
+dist/
+__pycache__/
+.venv/
+venv/
+env/
+bin/
+obj/
+*.log
+*.csv
+*.xlsx
+*.pdf
+*.parquet
+*.sqlite
+*.db
+*.zip
+*.tar*
+*.iso

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#2196F3</color>
+    <color name="primary_dark">#1976D2</color>
+    <color name="accent">#00E5FF</color>
+    <color name="bg_dark">#121212</color>
+    <color name="overlay_card_bg">#CC121212</color>
+    <color name="overlay_control_bg">#44222222</color>
+    <color name="text_english">#F5F5F5</color>
+    <color name="text_vietnamese">#4DD0E1</color>
+    <color name="text_secondary">#9E9E9E</color>
+    <color name="card_border">#33FFFFFF</color>
+    <color name="status_green">#00E676</color>
+    <color name="status_red">#FF5252</color>
+    <color name="status_amber">#FFD740</color>
+</resources>

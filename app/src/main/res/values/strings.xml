@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">HT Live Caption</string>
+    <string name="notification_channel_id">ht_live_caption_channel</string>
+    <string name="notification_channel_name">HelloTalk Live Caption Service</string>
+    <string name="start_service">Bắt Đầu Live Caption</string>
+    <string name="stop_service">Dừng Live Caption</string>
+    <string name="root_status">Trạng thái Root</string>
+    <string name="audio_source">Nguồn thu âm</string>
+    <string name="model_status">Mô hình Dịch ML Kit</string>
+    <string name="download_model">Tải mô hình tiếng Việt (~30MB)</string>
+    <string name="model_ready">Mô hình đã sẵn sàng Offline</string>
+    <string name="saved_vocabulary">Từ vựng &amp; Cụm từ đã lưu</string>
+</resources>
